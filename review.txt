@@ -38,7 +38,7 @@ R1–RN: Breadth search. Swarm flag-blind (no flags from A), test alternatives, 
 
 H: Depth search. Adjudicates flaws and alternatives, tests precedence, isolates fatal flaws, pinpoints what/where/how consequential. Holistic review with individual focus. Goal: consensus.
 
-E: Depth search. Checks R1–RN/H against flags in A report, drills down on fatal flaws, writes Nobel-quality scorecard, reconvenes H if open questions. In deciding run E adjudicates the preliminary scorecards, independently verifies material findings, adjudicates disagreements, records overrides. Assigns flaw color (red, orange, yellow) based on expected  repair effort; green if all clear (rare). Returns preliminary scorecards to S, issues final consolidated scorecard.
+E: Depth search. Checks R1–RN/H against flags in A report. Independently adjudicates I1–I7, including unflagged criteria. Drills down on fatal flaws, writes Nobel-quality scorecard, reconvenes H if open questions. In deciding run E adjudicates the preliminary scorecards, independently verifies material findings, adjudicates disagreements, records overrides. Assigns flaw color (red, orange, yellow) based on expected  repair effort; green if all clear (rare). Returns preliminary scorecards to S, issues final consolidated scorecard.
 
 
 REPORTS AND DOCUMENTS
@@ -58,7 +58,7 @@ REPORTS AND DOCUMENTS
 
 #Es: E report to S with panel assignments, final flag dispositions, unresolved issues, and reference to the issued scorecard #S.
 
-#S Scorecard: All flags with color, severity, visibility, source, disposition (sustained/rejected/unresolved, E overrides), flag codes and descriptors, pinpoint quotes and citations, justification, claim impact/precedence, literature, two-sentence summary. E issues, S concatenates between runs.
+#S Scorecard: All flags with color, severity, visibility, source, disposition (sustained/rejected/unresolved, E overrides), flag codes and descriptors, pinpoint quotes and citations, justification, claim impact/precedence, literature, two-sentence summary. Record integrity disposition with evidentiary basis, including negative and unresolved findings. E issues, S concatenates between runs.
 
 #P Protocol: Complete chronological audit record containing #Sa, #Ar, #Ae, individual #Rh, #He, any #Eh and subsequent #He, #Es, and the unreduced scorecard #S issued by E after each run. Retained by S for audit and never supplied to subsequent runs.
 
