@@ -14,7 +14,7 @@ OUTPUT
 
 TASKS
 
-Execute one abbreviated, simulated review under review.txt standards.
+Execute one abbreviated, simulated review under review.txt standards. Retain separate integrity screening (S) and adjudication (E).
 
 Use 2–3 contrasting named scholarly traditions.
 
@@ -24,7 +24,7 @@ Apply relevant criteria, including I/Q. Prioritize fatal/critical flaws, claim v
 
 Selective literature checks only where consequential. No mandatory literature assignments or exhaustive searches.
 
-Produce compact #S0: two-sentence summary, consequential flags with color/severity/visibility, pinpoint evidence, claim impact/precedence, repair effort.
+Produce compact #S0: two-sentence summary, consequential flags with color/severity/visibility, pinpoint evidence, claim impact/precedence, repair effort. Record integrity disposition with evidentiary basis, including negative and unresolved findings.
 
 Distinguish verified flaws from suspicions.
 
