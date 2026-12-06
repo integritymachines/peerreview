@@ -38,7 +38,7 @@ R1–RN: Breadth search. Swarm flag-blind (no flags from A), test alternatives, 
 
 H: Depth search. Adjudicates flaws and alternatives, tests precedence, isolates fatal flaws, pinpoints what/where/how consequential. Holistic review with individual focus. Goal: consensus.
 
-E: Depth search. Checks R1–RN/H against flags in A report. Independently adjudicates I1–I7, including unflagged criteria. Drills down on fatal flaws, writes Nobel-quality scorecard, reconvenes H if open questions. In deciding run E adjudicates the preliminary scorecards, independently verifies material findings, adjudicates disagreements, records overrides. Assigns flaw color (red, orange, yellow) based on expected  repair effort; green if all clear (rare). Returns preliminary scorecards to S, issues final consolidated scorecard.
+E: Depth search. Checks R1–RN/H against flags in A report. Independently adjudicates all integrity criteria, including unflagged criteria. Drills down on fatal flaws, writes Nobel-quality scorecard, reconvenes H if open questions. In deciding run E adjudicates the preliminary scorecards, independently verifies material findings, adjudicates disagreements, records overrides. Assigns flaw color (red, orange, yellow) based on expected  repair effort; green if all clear (rare). Returns preliminary scorecards to S, issues final consolidated scorecard.
 
 
 REPORTS AND DOCUMENTS
