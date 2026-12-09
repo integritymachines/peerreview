@@ -1,5 +1,5 @@
 PBPR — Peer Review — Strategy
-v0.1 | 2026-11-28 | GPT-6.2
+v0.2 | 2026-12-09 | GPT-6.2
 Status: A APPROVED.
 
 AMBITION
@@ -9,7 +9,7 @@ RATIONALE
 Claim survival and comparative precedence are separate tests. Diverse independent searches followed by adjudication can expose weaknesses missed by a single review.
 
 SCOPE
-Review workflow, criteria and bookshelves, scorecards, constructive preview and editorial reports. Catalogue scope may be discipline-specific. Review content rather than irrelevant ancillary information.
+Review workflow, criteria and bookshelves, scorecards, constructive preview and editorial reports. Catalogue scope may be discipline-specific. Peerreview governs criteria and reference-book taxonomy; retrieve shared disciplinary kernels from integritymachines/bookshelf:foreground/000_bookshelf.txt. Review content rather than irrelevant ancillary information.
 
 APPROACH
 Route by epistemic anchor and competencies; perform independent preliminary runs with flag-blind reviewers; adjudicate material findings and alternatives in a deciding run.

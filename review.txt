@@ -6,6 +6,8 @@ INPUT (read only)
 #D: Draft or paper under review
 #Da, #Db…: appendices and supplements (optional)
 #C: Criteria & bookshelf
+Disciplinary kernels: https://github.com/integritymachines/bookshelf/blob/main/foreground/000_bookshelf.txt
+Retrieve relevant kernel snapshots by catalogue code when available. Kernels supplement, not replace, assigned books, specialized literature and independent source verification.
 Home repository: https://github.com/integritymachines/peerreview/ 
 
 OUTPUT
