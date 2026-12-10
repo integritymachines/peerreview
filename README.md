@@ -17,6 +17,7 @@ The current **`review.txt`** workflow is criteria-driven and cross-disciplinary:
 
 ## Repository Contents
 
+- **`kernel.txt`** — canonical epistemic framework for quality assurance and control, claim adjudication, repair mapping, and catalogue construction.
 - **`criteria.txt`** — broad cross-disciplinary criteria catalogue and bookshelves.
 - **`review.txt`** — core multi-agent review workflow.
 - **`preview.txt`** — constructive pre-submission workflow using a completed scorecard.
@@ -48,7 +49,7 @@ The operating attitude is:
 
 > **Search broadly; flag carefully.**
 
-Generate alternatives and steelmen aggressively. Flag only concerns that survive scrutiny themselves.
+Generate alternatives and steelmen aggressively. Flag only concerns that survive scrutiny themselves. Authors bear the burden of generating and adjudicating relevant alternatives; independent reviewer search tests that obligation rather than discharging it.
 
 ## The Basic Architecture
 
@@ -60,7 +61,9 @@ A clean catalogue is compositional.
 
 **Quality (Q)** covers whether claims are precise, significant, novel, adequately warranted, robust, transparent, and properly calibrated.
 
-I and Q are universal.
+I and Q are universal. Integrity screening is independent of quality assessment, which presupposes truthful representation. Material integrity signals warrant separate adjudication.
+
+Q has three dependent components: **QW (warrant)** determines what warrant survives; **QC (claim)** determines what claim survives given that warrant; **QV (value)** determines what novelty and significance survive given that claim. Contribution value attaches to the surviving claim. See `kernel.txt` for the governing formulation.
 
 ### Epistemic anchors
 
@@ -362,11 +365,13 @@ At a high level:
 5. **E audits the panel**, resolves disagreements, verifies material findings, and issues the scorecard.
 6. **The deciding run receives the concatenated preliminary scorecards**, but not the prior protocols, and independently adjudicates the accumulated findings.
 
-The scorecard is the principal handoff object. It records the issue, location, justification, disposition, claim impact, **precedence**, and relevant literature.
+The scorecard is the principal handoff object. It records the issue, location, justification, disposition, surviving warrant, surviving claim, surviving novelty and significance, claim impact, **precedence**, repair obligation, and relevant literature.
 
 The workflow is primarily an **epistemic quality-control process**: it asks what claims survive, what warrant they possess, what alternatives remain viable, and whether the claimed scholarly contribution establishes precedence over those alternatives. Integrity criteria are included, but the workflow does not convert an LLM review into a forensic integrity investigation.
 
 ## Downstream Workflows
+
+Quality assurance and quality control share the same epistemic mapping. The former feeds repair and iteration; the latter supports editorial disposition of a specified version.
 
 ### Pre-submission mentorship: `preview.txt`
 
@@ -374,7 +379,7 @@ Takes the paper, scorecard, and criteria used and produces a constructive improv
 
 ### Editorial decision: `report.txt`
 
-Takes the paper and completed scorecard and produces a final publication decision, synthesized rationale, editorial letter, and short author-editor exchange.
+Takes the paper and completed scorecard and produces an editorial disposition where a target journal is specified, journal-fit recommendations based on the surviving contribution and outstanding repairs, synthesized rationale, editorial letter, and short author-editor exchange.
 
 ## Practical Principles
 
