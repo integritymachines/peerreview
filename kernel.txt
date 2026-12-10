@@ -1,0 +1,432 @@
+PBPR — KERNEL
+v0.31 | 2026-12-10 | GPT-6.2
+
+CONCEPT
+
+Scientific quality assurance and control as interpretation-invariant epistemic mapping. The submitted work determines its scientific disposition. Review discovers defects and maps them to repair classes and instances.
+
+Search broadly; flag carefully.
+
+No discipline is held to a lower standard.
+
+KERNEL
+
+1. REVIEW MAPPING
+
+D : Document and supplements.
+B : Relevant external knowledge and evidence.
+K : Applicable epistemic standards.
+F : Defect instances.
+R : Repair classes.
+m : Model.
+s : Independent execution instance.
+τ : Scholarly tradition.
+
+Φ[K,B] : D → 2^(F × R)
+
+Φ̂[K,B,m,s](D) ≈ Φ[K,B](D)
+
+INVARIANCE OBJECTIVE
+
+∀ m₁,m₂,s₁,s₂:
+Φ̂[K,B,m₁,s₁](D) ≡ Φ̂[K,B,m₂,s₂](D) ≡ Φ[K,B](D)
+
+≡ : Substantive equivalence, independent of representation, ordering and redundant flag decomposition.
+
+Model, tradition and execution instance affect discovery, not scientific validity.
+
+2. INTEGRITY AND QUALITY
+
+I : Trustworthiness of represented research.
+Q : Scientific quality conditional on truthful representation.
+
+I independent of Q.
+
+I signal → integrity audit preceding or replacing Q.
+
+Absence of detected signal ≠ verified integrity.
+Signal ≠ established misconduct.
+
+I screening detects surface evidence. Full integrity adjudication is a separate transformation.
+
+3. QUALITY CONSTITUTION
+
+Q = (Q_W, Q_C, Q_V)
+
+Wₕ : Warrant presented in D.
+Cₕ : Headline claim.
+Vₕ : Claimed contribution value.
+
+Wₛ = Q_W(Wₕ | D,B,K)
+Cₛ = Q_C(Cₕ | Wₛ,K)
+Vₛ = Q_V(Vₕ | Cₛ,B,K)
+
+Hence:
+Vₛ = V(Cₛ(Wₛ))
+
+Q_W : Which warrant survives?
+Q_C : Which claim survives given surviving warrant?
+Q_V : Which claimed novelty and significance survive given surviving claim?
+
+V = (novelty, significance)
+
+No compensatory aggregation across W, C and V.
+
+Novelty and significance cannot override fatal integrity or validity defects.
+
+4. CLAIM CALIBRATION
+
+c₁ ≼ₖ c₂ : c₁ requires no stronger epistemic commitments than c₂ under K.
+≼ₖ : Partial order, not metric.
+W(c) ∈ {established, defeated, unresolved}
+
+S(cₕ) = Max≼ₖ {c : c ≼ₖ cₕ ∧ W(c) = established}
+
+S(cₕ) : Surviving claim frontier; potentially multiple incomparable claims.
+
+Headline adequacy:
+cₕ ∈ S(cₕ)
+
+Claim reduction:
+cₛ ≼ₖ cₕ
+
+Claim substitution:
+cₛ and cₕ incomparable.
+
+Claim strength dimensions:
+- Domain scope.
+- Quantificational generality.
+- Modal strength.
+- Precision.
+- Inferential reach.
+- Attribution strength.
+- Comparative standing.
+
+Reduction may affect multiple dimensions.
+
+Claim strength ≠ warrant strength.
+Absence of warrant ≠ established falsity.
+
+5. ADVERSARIAL SEARCH AND PRECEDENCE
+
+A(c) : Space of material alternatives to c.
+V(c) ⊆ A(c) : Viable alternatives to c.
+
+IDEAL TASK
+
+Exhaustive search of A(c).
+Adjudicate viability and comparative precedence.
+
+AUTHOR BURDEN
+
+Alternative generation and adjudication constitute an author obligation (Bringschuld).
+
+Independent reviewer search tests fulfillment of this obligation; it does not discharge it.
+
+Alternative coverage ≠ discriminatory power.
+
+REALIZATION
+
+τ : Perspective grounded in published output of a named scholar or school.
+
+Â(c;τ₁,…,τₙ) : Alternatives discovered through sampling from within relevant scholarly traditions.
+
+V̂(c) : Alternatives surviving credibility adjudication.
+
+Â ⊆ A
+V̂ ⊆ Â
+
+Neither exhaustiveness nor correctness of adjudication is guaranteed.
+
+σ(x) : Steelman of x; strongest defensible formulation under available warrant.
+
+Compare σ(c) against σ(a), ∀ a ∈ V̂(c).
+
+Apply equivalent epistemic standards to claim and alternative.
+
+σ(c|D) : Defense supported by submitted work.
+σ(c|D + Δ) : Defense requiring additional support.
+
+Δ ≠ ∅ ⇒ additional repair obligation, not vindication of D.
+
+An alternative need not establish a competing headline claim to defeat the original inference.
+
+Viability and precedence depend on the epistemic anchor and the commitment challenged.
+
+P_W : Inferential precedence.
+P_V : Scholarly precedence.
+
+Survival ⇏ comparative precedence.
+Failure to discover a viable alternative ⇏ absence of viable alternatives.
+
+Exhaustive discovery and universal viability adjudication remain open problems.
+
+6. DEFECT AND REPAIR
+
+f = (k,l,e,c,δ,ρ)
+
+k : Criterion.
+l : Source location.
+e : Evidentiary witness.
+c : Affected claim or contribution.
+δ : Epistemic consequence.
+ρ : Repair obligation.
+
+Disposition(f) ∈ {sustained, rejected, unresolved}
+
+A flag is itself a claim.
+Sustain only if its warrant survives scrutiny.
+
+T(f,D) = {t : t(D) resolves f}
+T⁺(f,D) = {t ∈ T(f,D) : t preserves affected claim}
+
+T⁺ = ∅ ⇒ restrict, substitute or withdraw claim.
+
+R(f,D) ∈ {green, yellow, orange, red}
+
+green  : No repair.
+yellow : Local repair.
+orange : Substantial repair.
+red    : Fundamental repair.
+
+Specify whether repair preserves or reduces the affected claim when material.
+
+Severity ∈ {fatal, critical, fixable}
+Visibility ∈ {obvious, tricky, hidden}
+
+Severity ≠ visibility ≠ repair effort.
+
+HANDOVER
+
+S(D) = {(f,R(f,D)) : sustained(f)}
+
+Preserve unresolved findings separately.
+
+Handover adequacy: defect, location, consequence and repair obligation unambiguously recoverable without access to review process.
+
+7. QUALITY ASSURANCE AND CONTROL
+
+QA : Quality assurance.
+QC : Quality control.
+Ψ : Repair transformation.
+Π : Editorial disposition transformation.
+
+QA:
+Dₙ₊₁ = Ψ(Dₙ, Φ(Dₙ))
+
+QC:
+Disposition = Π(D, Φ(D))
+
+Φ invariant across QA and QC.
+
+QA integrates epistemic scrutiny into scientific production.
+QC adjudicates a specified version.
+
+QA enables repair; QC determines disposition.
+
+Independent adversarial scrutiny applies equally to human-authored and machine-authored work.
+
+Author burden invariant.
+
+8. EPISTEMIC TAXONOMY
+
+I,Q universal.
+
+Anchors classify precedence-bearing output:
+
+F : Proves.
+E : Evidences.
+S : Reconstructs.
+N : Justifies.
+D : Makes.
+
+Anchor assignment follows contribution, not supporting apparatus.
+
+G : Discipline-general scrutiny.
+L : Specialized field scrutiny.
+P : Portable methodological scrutiny.
+X : Ad hoc scrutiny.
+
+For publication d:
+
+K(d) = I ∪ Q ∪ Anchor(d) ∪ G(d) ∪ L(d) ∪ P(d) ∪ X(d)
+
+Select minimal sufficient scrutiny.
+
+Selection changes scrutiny, not rigor.
+
+9. CATALOGUE CONSTITUTION
+
+U : Declared catalogue domain.
+Ω(U) : Material failure modes within U.
+ω(k) : Failure modes addressed by criterion k.
+Kᵤ : Catalogue for U.
+
+COVERAGE OBJECTIVE
+
+Ω(U) ⊆ ⋃{ω(k) : k ∈ Kᵤ}
+
+RESIDUALITY
+
+Ωᵣ(U) = Ω(U) \ Ω(shared scrutiny)
+
+Disciplines and fields exist by virtue of substantial shared residual scrutiny.
+Portables encode cross-disciplinary methodological scrutiny.
+
+IRREDUCIBILITY OBJECTIVE
+
+∀ k ∈ Kᵤ:
+ω(k) \ ⋃{ω(j) : j ∈ Kᵤ, j ≠ k} ≠ ∅
+
+Each criterion contributes independently identifiable scrutiny.
+
+ADMISSION
+
+Criterion = recurrent ∧ material ∧ inspectable epistemic test.
+
+Placement = highest valid abstraction level.
+Expression = minimal without semantic loss.
+
+OBJECTIVE
+
+min Complexity(Kᵤ)
+
+subject to coverage, rigor, residuality, neutrality and inspectability.
+
+NEUTRALITY
+
+∀ mature traditions τ within U:
+Kᵤ permits rigorous adjudication of τ without requiring prior acceptance of rival substantive conclusions.
+
+Neutrality is aggregate, not elemental.
+
+10. BOOKSHELF CONSTITUTION
+
+Bᵤ : Bookshelf for domain U.
+
+Horizontal anchoring : Intellectual and methodological span.
+Vertical anchoring : Scholarly and technical rigor.
+
+Antecedents    : Constitutive genealogy.
+Classics       : Enduring operational relevance.
+Contemporaries : Current technical synthesis.
+
+Classification by function, not chronology.
+
+ADMISSION
+
+Domain fit ∧ rigor ∧ synthetic scope ∧ scrutiny relevance ∧ comparative merit ∧ marginal coverage.
+
+Prefer integrated synthesis where comparably adequate.
+
+Placement follows epistemic function.
+Avoid redundant placements.
+
+OBJECTIVE
+
+min Complexity(Bᵤ)
+
+subject to horizontal span, vertical rigor and aggregate neutrality.
+
+Scholarly traditions sample perspectives from B and relevant literature.
+Perspective diversity serves discovery, not relativization of standards.
+
+11. REPRESENTATIONAL ECONOMY
+
+Admit elaboration only where it reduces material ambiguity without semantic loss.
+
+Minimize representational volume subject to semantic fidelity and interpretation invariance.
+
+Applies to criteria, repair classes, definitions, scorecards and catalogue topology.
+
+DERIVED
+
+- Review is diagnostic mapping; editorial selection is downstream.
+- Agreement is evidence of convergence, not correctness.
+- Warrant reduction may propagate through claim to contribution value.
+- Complete claim survival does not imply novelty or significance.
+- Stronger steelmen can defeat flags as well as manuscript claims.
+- Claim repair may require claim reduction rather than additional warrant.
+- Reviewer discovery of an unaddressed alternative may itself establish a warrant deficiency.
+- QA and QC share epistemic standards and diagnostic machinery.
+- Recurring ad hoc scrutiny may warrant catalogue admission.
+- Catalogue size and bookshelf size are consequences, not objectives.
+- Narrower scope permits greater specificity, not lower rigor.
+
+EXT
+
+PURPOSE-BUILT CATALOGUES
+
+Construct minimal sufficient Kᵤ for restricted U.
+
+EDITORIAL MAPPING
+
+J : Candidate journals.
+Hⱼ : Journal scope, house style and contribution requirements.
+
+Jₛ = {j ∈ J : Hⱼ(Cₛ,Vₛ) = admissible}
+
+Journal fit follows surviving contribution and outstanding repair obligations.
+
+Distinguish current fit from attainable fit after repair.
+
+House style affects intellectual emphasis, interpretation and editorial selection; substantive findings remain invariant.
+
+TEST
+
+T1 — INTRA-MODEL INVARIANCE
+
+Fix D,K,B,m.
+Vary independent sessions s₁,…,sₙ.
+
+Test: Φ̂(m,sᵢ) ≡ Φ̂(m,sⱼ)
+
+T2 — INTER-MODEL INVARIANCE
+
+Fix D,K,B.
+Vary frontier models m₁,…,mₙ.
+Repeat independent sessions per model.
+
+Test substantive equivalence across models.
+
+COMPARISON DIMENSIONS
+
+Defect identity.
+Defect location.
+Surviving warrant.
+Surviving claim and reduction dimensions.
+Surviving novelty and significance.
+Comparative precedence.
+Repair obligation.
+Repair class.
+
+Deduplicate semantically equivalent findings.
+Retain unmatched findings.
+
+T3 — CORRECTNESS
+
+Independently verify sustained, rejected, unresolved and missed findings.
+
+Convergence ⇏ correctness.
+
+T4 — CONVERGENCE / EFFORT
+
+Vary review depth:
+Single review → prescan → PBPR(X).
+
+Measure agreement, verified discovery, false positives, missed defects and effort.
+
+Measure marginal discovery of sustained defects and viable alternatives across runs.
+
+T5 — HANDOVER INVARIANCE
+
+Fix scorecard.
+Vary independent recipients.
+
+Compare reconstructed defects, claim consequences and repair obligations.
+
+T6 — CATALOGUE ADEQUACY
+
+Test central, boundary, hybrid, strong and defective publications across competing traditions.
+
+Detect blind spots, redundancy, routing ambiguity and bias by construction.

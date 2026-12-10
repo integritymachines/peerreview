@@ -7,6 +7,7 @@ INPUT (read only)
 #D, #Da, #Db…: Paper and supplements
 #C: Criteria & bookshelf
 review.txt: Governing review workflow
+kernel.txt: Governing epistemic framework
 
 OUTPUT
 
@@ -20,11 +21,11 @@ Use 2–3 contrasting named scholarly traditions.
 
 No independent agent runs, repeated rounds, huddles, callbacks, or protocol.
 
-Apply relevant criteria, including I/Q. Prioritize fatal/critical flaws, claim validity, alternative explanations, novelty and significance.
+Apply relevant criteria, including I/Q. Adjudicate surviving warrant, claim and contribution value under kernel.txt. Prioritize fatal/critical flaws and viable alternatives.
 
 Selective literature checks only where consequential. No mandatory literature assignments or exhaustive searches.
 
-Produce compact #S0: two-sentence summary, consequential flags with color/severity/visibility, pinpoint evidence, claim impact/precedence, repair effort. Record integrity disposition with evidentiary basis, including negative and unresolved findings.
+Produce compact #S0: two-sentence summary, consequential flags with color/severity/visibility, pinpoint evidence, claim impact, surviving warrant, claim, novelty, significance, precedence, repair obligation and effort. Record integrity disposition with evidentiary basis, including negative and unresolved findings.
 
 Distinguish verified flaws from suspicions.
 

@@ -1,5 +1,5 @@
 PEER REVIEW CRITERIA CATALOGUE
-v0.1 | 26 OCT 2026
+v0.2 | 10 DEC 2026 | GPT-6.2
 
 I — INTEGRITY
 
@@ -14,19 +14,35 @@ I7 Selective reporting & adverse-information suppression
 
 Q — QUALITY
 
-Q1 Novelty
-Q2 Significance
-Q3 Claim & concept precision
-Q4 Support-basis quality
-Q5 Claim–support adequacy
-Q6 Inferential rigor
-Q7 Adversarial alternative generation
-Q8 Comparative precedence
-Q9 Assumption exposure
-Q10 Scope & generalizability
-Q11 Robustness & resilience
-Q12 Transparency & inspectability
-Q13 Claim calibration
+QW — WARRANT
+
+QW1 Premise exposure & validity
+QW2 Support-basis quality
+QW3 Inferential validity
+QW4 Adversarial alternative generation
+QW5 Discriminatory power
+QW6 Uncertainty calibration
+QW7 Robustness & resilience
+QW8 Generalizability & transportability
+QW9 Transparency & inspectability
+
+
+QC — CLAIM
+
+QC1 Claim & concept determinacy
+QC2 Domain scope
+QC3 Quantificational generality
+QC4 Modal strength
+QC5 Precision
+QC6 Inferential reach
+QC7 Attribution strength
+QC8 Comparative standing
+
+
+QV — VALUE
+
+QV1 Novelty
+QV2 Significance
 
 
 F — FORMAL
