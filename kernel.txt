@@ -1,487 +1,244 @@
 PBPR — KERNEL
-v0.32 | 2026-12-10 | GPT-6.2
+v0.33 | 2026-12-10 | GPT-6.2
 
 CONCEPT
-
-Scientific quality assurance and control as interpretation-invariant epistemic
-mapping: discover the disposition implicit in the source, identify defect
-instances and map them to repair classes. Search broadly; flag carefully.
-No discipline is held to a lower standard.
+Scientific quality assurance and control as interpretation-invariant epistemic mapping: discover the scientific disposition implicit in the source; map defects to repair instances and classes.
+Search broadly; flag carefully. No discipline is held to a lower standard.
 
 KERNEL
 
 ASSUMES
-A1. Quality adjudication presupposes truthful representation; independent
-    integrity screening tests this premise, without certifying it.
-A2. Scientific findings are governed by the content and applicable evidence
-    and standards, not by author, reviewer, model or venue identity.
-A3. The same epistemic standards govern authors, alternatives and flags.
+A1 Quality presupposes truthful representation; independent integrity screening tests, not certifies, this premise.
+A2 Scientific findings depend on content, evidence and standards, not author, reviewer, model or venue identity.
+A3 Symmetric epistemic standards govern manuscript claims, alternatives and flags.
 
-USES
-strategy.txt: intent and authority.
-criteria.txt or an applicable purpose-built catalogue: instantiated criteria
-and reference-book taxonomy; relevant scholarship supplies external knowledge.
-Constructor: integrity, compression and typed interfaces.
-REALIZED BY review.txt; engine implementation is not a premise of validity.
+USES strategy.txt; criteria.txt or applicable catalogue; relevant external scholarship; engineroom/constructor.txt.
+REALIZED BY review.txt. Realization is not a premise of validity.
 
-1. ONTOLOGY (Lean 4; abstract carriers and records)
+1. ONTOLOGY
+℘(T): subsets of T; T?: optional T; ⊔: disjoint union. Records: named products. Unassigned ≠ adverse verdict. Symbols local unless imported. Open interfaces ≠ solved operators.
 
-namespace PBPR
-universe u
-abbrev Collection (α : Type u) := α → Prop
+PRIMITIVE TYPES (abstract)
+Document, Knowledge, Criterion, WarrantItem, Claim, Novelty, Significance, Alternative, Defense, Tradition, Model, Session, ReviewPlan, Location, Witness, Impact, RepairObligation, Revision, IntegrityRecord, Domain, FailureMode, Work, Journal, EditorialDisposition, SemanticKey.
+Novelty, Significance admit unresolved judgments.
+IntegrityRecord retains signals, evidentiary basis and negative/unresolved dispositions.
 
-inductive Verdict where
-  | established | defeated | unresolved
+Verdict = {established, defeated, unresolved}
+FlagDisposition = {sustained, rejected, unresolved}
+RepairClass = {green, yellow, orange, red}
+Severity = {fatal, critical, fixable}
+Visibility = {obvious, tricky, hidden}
+Anchor = {formal, empirical, source, normative, design}
+ShelfRole = {antecedent, classic, contemporary}
+Warrant = ℘(WarrantItem)
+Value = Novelty × Significance
+Target = ClaimTarget(Claim) ⊔ ContributionTarget(Claim) ⊔ IntegrityTarget
 
-inductive FlagDisposition where
-  | sustained | rejected | unresolved
+Context = (D:Document, B:Knowledge, K:℘(Criterion))
+Configuration = (m:Model, s:Session, τ:List(Tradition), p:ReviewPlan)
 
-inductive RepairClass where
-  | green | yellow | orange | red
+Finding = (
+  criterion:Criterion, location:Location, witness:Witness,
+  target:Target, impact:Impact, obligation:RepairObligation?,
+  class:RepairClass?, severity:Severity?, visibility:Visibility?,
+  disposition:FlagDisposition)
 
-inductive Severity where
-  | fatal | critical | fixable
+ClaimResult = (
+  headline:Claim, Wₕ:Warrant, Wₛ:Warrant, W₊:Warrant,
+  Cₛ:℘(Claim), substitutes:℘(Claim), unresolved:℘(Claim),
+  vₕ:Value, Vₛ:℘(Claim × Value),
+  inferentialPrecedence:Verdict, scholarlyPrecedence:Claim → Verdict?,
+  viableAlternatives:℘(Alternative))
 
-inductive Visibility where
-  | obvious | tricky | hidden
+Scorecard = (integrity:IntegrityRecord, quality:℘(ClaimResult)?,
+             findings:℘(Finding))
 
-inductive Anchor where
-  | formal | empirical | source | normative | design
-
-inductive ShelfRole where
-  | antecedent | classic | contemporary
-
-structure Ontology where
-  Document : Type u
-  Knowledge : Type u
-  Criterion : Type u
-  WarrantItem : Type u
-  Claim : Type u
-  Novelty : Type u
-  Significance : Type u
-  Alternative : Type u
-  Defense : Type u
-  Tradition : Type u
-  Model : Type u
-  Session : Type u
-  ReviewPlan : Type u
-  Location : Type u
-  Witness : Type u
-  Impact : Type u
-  RepairObligation : Type u
-  Revision : Type u
-  IntegrityRecord : Type u
-  Domain : Type u
-  FailureMode : Type u
-  Work : Type u
-  Journal : Type u
-  EditorialDisposition : Type u
-  SemanticKey : Type u
-
-abbrev Warrant (o : Ontology) := Collection o.WarrantItem
-abbrev Value (o : Ontology) := o.Novelty × o.Significance
-
-structure Context (o : Ontology) where
-  document : o.Document
-  knowledge : o.Knowledge
-  standards : Collection o.Criterion
-
-structure Configuration (o : Ontology) where
-  model : o.Model
-  session : o.Session
-  traditions : List o.Tradition
-  plan : o.ReviewPlan
-
-inductive Target (o : Ontology) where
-  | claim : o.Claim → Target o
-  | contribution : o.Claim → Target o
-  | integrity : Target o
-
-structure Finding (o : Ontology) where
-  criterion : o.Criterion
-  location : o.Location
-  witness : o.Witness
-  target : Target o
-  impact : o.Impact
-  obligation : Option o.RepairObligation
-  repairClass : Option RepairClass
-  severity : Option Severity
-  visibility : Option Visibility
-  disposition : FlagDisposition
-
-structure ClaimResult (o : Ontology) where
-  headline : o.Claim
-  presentedWarrant : Warrant o
-  survivingWarrant : Warrant o
-  unresolvedWarrant : Warrant o
-  survivingClaims : Collection o.Claim
-  substituteClaims : Collection o.Claim
-  unresolvedClaims : Collection o.Claim
-  claimedValue : Value o
-  survivingValue : o.Claim → Option (Value o)
-  inferentialPrecedence : Verdict
-  scholarlyPrecedence : o.Claim → Option Verdict
-  viableAlternatives : Collection o.Alternative
-
-structure Scorecard (o : Ontology) where
-  integrity : o.IntegrityRecord
-  quality : Option (Collection (ClaimResult o))
-  findings : Collection (Finding o)
-
-end PBPR
-
-Collections are extensional; realized records need only represent findings
-within the scope of the completed review. Option.none denotes unassigned
-or inapplicable, not a negative scientific verdict. Quality absent if suspended.
-IntegrityRecord retains signals, evidentiary basis and negative/unresolved
-dispositions. Novelty and Significance admit unresolved judgments.
+W₊: unresolved warrant. Quality unassigned if suspended. Extensional collections record completed scrutiny, not all possible findings.
 
 2. REVIEW MAPPING
-
-Notation: fix ontology o. D : Document; B : Knowledge;
-K : Collection Criterion; x = (D,B,K) : Context; r : Configuration.
-Type names below refer to the carriers in section 1.
-\mathcal P(X) := Collection X.
-
-IDEAL INTERFACE (existence, completeness, uniqueness not established)
-\Phi : Context \to Scorecard.
-\Phi(D,B,K):=\Phi((D,B,K)).
+x=(D,B,K):Context; r:Configuration.
+IDEAL (existence, completeness, uniqueness open)
+Φ: Context → Scorecard
 REALIZATION
-\widehat\Phi : Context \times Configuration \to Scorecard.
-Configuration changes discovery, not the governing standards (A2).
+Φ̂: Context × Configuration → Scorecard
 
-SEMANTIC EQUIVALENCE — OPEN INTERFACE
-\nu : Context \times Scorecard \to SemanticKey.
-S_1 \equiv_x S_2 \iff \nu(x,S_1)=\nu(x,S_2).
+OPEN SEMANTIC INTERFACE
+ν: Context × Scorecard → SemanticKey
+S₁ ≡ₓ S₂ ⇔ ν(x,S₁)=ν(x,S₂).
 
-REQUIRES
-\nu preserves integrity disposition; material claim identity; surviving warrant,
-claims, value and precedence; sustained defect identity, source location,
-consequence, repair obligation/class and unresolved findings. Witnesses must
-substantiate findings; equivalent findings need not cite identical evidence.
-Invariant to wording, ordering and redundant flag decomposition.
-Rejected candidates and search traces remain inspectable but need not coincide.
-Semantic normalization is an open adjudication problem, not a solved algorithm.
+ν preserves integrity, claim identity, surviving WCV, precedence, sustained defect identity/location/consequence/repair obligation/class and unresolved findings. Ignore wording, order, redundant decomposition, equivalent witnesses and rejected candidates. Retain candidates and traces for accountability.
 
-INVARIANCE OBJECTIVE
-\forall x,r_1,r_2:
-\widehat\Phi(x,r_1)\equiv_x\widehat\Phi(x,r_2)\equiv_x\Phi(x).
-Not a theorem; test T1–T5. Agreement is not correctness.
+INVARIANCE OBJECTIVE (unproved)
+∀x,r₁,r₂: Φ̂(x,r₁) ≡ₓ Φ̂(x,r₂) ≡ₓ Φ(x).
+Configuration affects discovery, not standards (A2). Test T1–T5.
 
-3. INTEGRITY AND QUALITY
+3. IQ
+I: independent integrity screening. Q: quality adjudication under A1.
+i: Context → IntegrityRecord
+signal: IntegrityRecord → {detected, not detected, unresolved} (open)
+Detected signal ⇒ separate integrity audit precedes or replaces Q; dependent Q provisional or suspended.
+Not detected ⇏ verified integrity. Detected ⇏ misconduct.
+Screening detects surface evidence; forensic audit is distinct.
 
-I : independent screening of represented research integrity.
-Q : assessment of scientific quality under A1.
-i : Context \to IntegrityRecord.
-Signal(i(x)) \in \{detected,not\ detected,unresolved\}; open interface.
-Detected integrity signal \Rightarrow separate integrity audit precedes or
-replaces quality adjudication. Dependent Q remains provisional or suspended.
-Not detected \not\Rightarrow verified integrity.
-Detected \not\Rightarrow misconduct.
-I screening detects surface evidence; forensic audit is a separate transformation.
-
-4. QUALITY CONSTITUTION
-
-Q=(Q_W,Q_C,Q_V).
-For each material headline claim c_h : Claim, let W_h : Warrant be
-its presented support (premises, evidence and inferential arguments),
-v_h : Value its claimed contribution.
+4. WCV
+Q=(QW,QC,QV). For cₕ:Claim (material headline), Wₕ:Warrant (presented premises/evidence/arguments), vₕ:Value (claimed):
 
 OPEN INTERFACES
-q_W : Context \times Warrant \times WarrantItem \to Verdict.
-q_C : Context \times Warrant \times Claim \to Verdict.
-q_V : Context \times Claim \times Value \to Value.
+qW: Context × Warrant × WarrantItem → Verdict
+qC: Context × Warrant × Claim → Verdict
+qV: Context × Claim × Value → Value
 
-DEFINITIONS
-W_s=\{w\in W_h:q_W(x,W_h,w)=established\}.
-W_?=\{w\in W_h:q_W(x,W_h,w)=unresolved\}.
-Q_W : (x,W_h)\mapsto(W_s,W_?).
-q_W evaluates items jointly; W_s must retain the dependencies needed for its
-surviving support. Dependency and adequacy adjudication remain open.
+QW: Context × Warrant → Warrant × Warrant
+QW(x,Wₕ)=(Wₛ,W₊)
+Wₛ={w∈Wₕ:qW(x,Wₕ,w)=established}
+W₊={w∈Wₕ:qW(x,Wₕ,w)=unresolved}
+Joint adjudication; Wₛ retains necessary support dependencies.
 
-Q_C : (x,c_h,W_s)\mapsto surviving claim frontier C_s (section 5).
-Q_V : (x,C_s,v_h)\mapsto
-  \{(c,q_V(x,c,v_h)):c\in C_s\} = V_s.
-Value=(novelty,significance); assess substitutes separately where proposed.
+QC: Context × Claim × Warrant → ℘(Claim); QC(x,cₕ,Wₛ)=Cₛ (§5).
+QV: Context × ℘(Claim) × Value → ℘(Claim × Value).
+QV(x,Cₛ,vₕ)=Vₛ={(c,qV(x,c,vₕ)):c∈Cₛ}.
+Assess substitutes separately. Value attaches to surviving claims.
+Vₛ=V(Cₛ(Wₛ)) (schematic composition; x,cₕ,vₕ fixed).
+No scalar aggregation or compensation for fatal integrity/validity defects by novelty/significance.
 
-V_s=V(C_s(W_s)).
-No scalar aggregation is implied. Contribution value attaches to the surviving
-claim, not the asserted headline. No compensation for fatal integrity or
-validity defects by novelty or significance.
+5. CLAIM CALIBRATION (USES 4)
+≼ₖ: Claim × Claim → Prop (open, indexed by K).
+c₁≼ₖc₂ ⇔ c₁ requires no stronger epistemic commitments than c₂.
+Reflexive/transitive; antisymmetric modulo semantic claim equivalence. Partial order on equivalence classes, not metric.
 
-5. CLAIM CALIBRATION
+Max≼(A)={a∈A:¬∃b∈A(a≼b ∧ ¬(b≼a))}
+Cₛ=Max≼ₖ({c∈Claim:c≼ₖcₕ ∧ qC(x,Wₛ,c)=established}).
+Headline adequate ⇔ cₕ∈Cₛ.
+Reduction: cₛ≼ₖcₕ. Substitution: cₛ and cₕ incomparable.
+Multiple incomparable maximal claims or empty frontier possible; retain unresolved candidates separately.
 
-c_1\preceq_K c_2: c_1 requires no stronger epistemic commitments than c_2
-under K. OPEN INTERFACE: Claim \times Claim \to Prop, indexed by K.
-Require reflexivity/transitivity; antisymmetry on semantic claim-equivalence
-classes. Partial order on those classes, not a metric.
-
-supportStatus(c):=q_C(x,W_s,c).
-C_s=\operatorname{Max}_{\preceq_K}
-  \{c\in Claim:c\preceq_K c_h\land supportStatus(c)=established\}.
-
-\operatorname{Max}_{\preceq} A
-  :=\{a\in A:\nexists b\in A:(a\preceq b)\land\neg(b\preceq a)\}.
-Headline adequacy: c_h\in C_s.
-Reduction: c_s\preceq_K c_h.
-Substitution: \neg(c_s\preceq_K c_h)\land\neg(c_h\preceq_K c_s);
-not an element of the reduction frontier.
-Multiple incomparable maximal claims, or no established maximal claim, allowed.
-Retain unresolved candidates; no maximum or total order assumed.
-
-Claim strength dimensions: domain scope, quantificational generality, modality,
-precision, inferential reach, attribution, comparative standing.
-Dimensions may co-vary; these are not numeric coordinates or fixed criterion IDs.
-Claim strength \ne warrant strength.
-Unestablished warrant \not\Rightarrow established falsity.
+Strength dimensions: domain scope, quantificational generality, modality, precision, inferential reach, attribution, comparative standing. Dimensions may co-vary; not numeric coordinates or criterion IDs.
+Claim strength ≠ warrant strength. Unestablished warrant ⇏ established falsity.
 
 6. ALTERNATIVES AND PRECEDENCE
-
-A : Context \times Claim \to \mathcal P(Alternative).
-V_a : Context \times Claim \to \mathcal P(Alternative);
-V_a(x,c)\subseteq A(x,c).
-A: all material alternatives; V_a: all viable alternatives.
-IDEAL TASK: exhaust A; adjudicate viability and comparative precedence.
-No universal exhaustive-search or viability decision procedure is established.
-
-Tradition: perspective grounded in published work of a named scholar or school.
-Horizontal differentiation; vertical scholarly calibration; no impersonation.
-
-REALIZATION — OPEN INTERFACES
-a_search : Context \times Claim \times Configuration \to \mathcal P(Alternative).
-v_judge : Context \times Claim \times Alternative \to Verdict.
-\widehat A=a_search(x,c,r)\subseteq A(x,c).
-\widehat V_a=\{a\in\widehat A:v_judge(x,c,a)=established\}.
-\widehat V_a\subseteq\widehat A; neither completeness nor absence of false
-admissions is guaranteed. Sampling from within relevant scholarly traditions
-is the discovery mechanism, not a definition of viability.
-
-AUTHOR BURDEN (A3)
-Authors generate and adjudicate relevant alternatives (Bringschuld).
-Reviewer search tests this obligation; does not discharge it.
-Alternative coverage \ne discriminatory power.
-A challenge may defeat an inference without establishing a rival headline claim.
-
-STEELMAN — OPEN INTERFACES
-\sigma_c : Context \times Claim \to \mathcal P(Defense).
-\sigma_a : Context \times Alternative \to \mathcal P(Defense).
-Return strongest defensible formulations; retain incomparable candidates.
-Compare steelmen of both sides under symmetric standards (A3).
-Separate defenses available from D from those requiring additions \Delta D.
-\Delta D\ne\varnothing \Rightarrow repair obligation, not vindication of D.
-
-p_W : Context \times Warrant \times Claim \times \mathcal P(Alternative)
-      \to Verdict.
-p_V : Context \times Claim \times Value \times \mathcal P(Alternative)
-      \to Verdict.
-Inferential and scholarly precedence, respectively, against relevant steelmen.
-Precedence and viability depend on anchor and challenged commitment.
-Survival \not\Rightarrow precedence.
-\widehat V_a=\varnothing\not\Rightarrow V_a=\varnothing.
-Use open operators without presuming exhaustive or infallible adjudication.
-
-7. DEFECT, REPAIR AND HANDOVER
-
-f : Finding; fields defined in section 1.
-A flag is itself a claim: sustain only on adversarially surviving warrant (A3).
-Disposition \in {sustained,rejected,unresolved}.
+A,Vₐ: Context × Claim → ℘(Alternative)
+A(x,c): material alternatives; Vₐ(x,c)⊆A(x,c): viable alternatives.
+Ideal task: exhaust A; adjudicate viability and comparative precedence.
 
 OPEN INTERFACES
-apply : Revision \times Document \to Document.
-resolves : Context \times Finding \times Revision \to Prop.
-preserves : Context \times Finding \times Revision \to Prop.
-T(x,f)=\{t\in Revision:resolves(x,f,t)\}.
-T^+(x,f)=\{t\in T(x,f):preserves(x,f,t)\}.
-T^+=\varnothing \Rightarrow restrict, substitute or withdraw affected claim
-if the defect is to be resolved. Failure to discover repair is not proof of
-nonexistence.
+search: Context × Claim × Configuration → ℘(Alternative)
+judge: Context × Claim × Alternative → Verdict
+Â=search(x,c,r)⊆A(x,c)
+V̂ₐ={a∈Â:judge(x,c,a)=established}⊆Â.
+Neither completeness nor absence of false admissions established.
+Tradition: perspective grounded in published work of named scholar/school; horizontal differentiation, vertical calibration, no impersonation. Sampling from within traditions serves discovery, not viability definition.
 
-\rho : Context \times Finding \to Option(RepairClass).
-green: none; yellow: local; orange: substantial; red: fundamental.
-Specify claim-preserving or claim-reducing repair when material.
-Severity: fatal/critical/fixable; visibility: obvious/tricky/hidden.
-Severity, visibility and repair effort are distinct dimensions; no fixed mapping.
+AUTHOR BURDEN (A3)
+Authors generate and adjudicate relevant alternatives (Bringschuld). Reviewer search tests, does not discharge, this obligation.
+Alternative coverage ≠ discriminatory power.
+An alternative may defeat an inference without establishing a rival claim.
 
-For S : Scorecard:
-F_s(S)=\{f\in S.findings:f.disposition=sustained\}.
-F_?(S)=\{f\in S.findings:f.disposition=unresolved\}.
-Handover carries integrity, WCV, precedence, F_s and F_?; retain rejected
-findings for adjudication/audit. Recipient recovers defect, location, witness,
-consequence and repair obligation without access to review process.
-Unresolved \ne failure \ne clearance.
+STEELMAN (open)
+σc: Context × Claim → ℘(Defense)
+σa: Context × Alternative → ℘(Defense)
+Strongest defensible formulations; retain incomparable candidates. Compare both sides under A3. Distinguish defense supported by D from defense requiring additional support: the latter creates a repair obligation, not vindication of D.
 
-8. QUALITY ASSURANCE AND CONTROL
+pW: Context × Warrant × Claim × ℘(Alternative) → Verdict
+pV: Context × Claim × Value × ℘(Alternative) → Verdict
+Inferential and scholarly precedence against relevant steelmen; depend on anchor and challenged commitment.
+Survival ⇏ precedence. V̂ₐ=∅ ⇏ Vₐ=∅.
+Exhaustive search, viability, steelman construction and precedence remain open.
 
-\Psi : Document \times Scorecard \to Document.       (repair)
-\Pi : Document \times Scorecard \to EditorialDisposition. (selection)
-QA: D_{n+1}=\Psi(D_n,\Phi(D_n,B,K)).
-QC: disposition=\Pi(D,\Phi(D,B,K)).
-Same epistemic mapping, distinct downstream transformations.
-QA integrates scrutiny into production; QC adjudicates a specified version.
-Author obligation and standards invariant across human/machine authorship.
+7. DEFECT AND REPAIR
+f:Finding. A flag is itself a claim; sustain only on adversarially surviving warrant (A3).
 
-9. EPISTEMIC TAXONOMY
+OPEN INTERFACES
+apply: Revision × Document → Document
+resolves,preserves: Context × Finding × Revision → Prop
+T(x,f)={t∈Revision:resolves(x,f,t)}
+T⁺(x,f)={t∈T(x,f):preserves(x,f,t)}
+T⁺=∅ ⇒ resolution requires restriction, substitution or withdrawal of affected claim, where applicable. Failure to discover repair ⇏ no repair exists.
 
-Criterion collections indexed by publication/context:
-\mathcal I: integrity; \mathcal Q: quality (WCV); universal criteria.
-A_K: anchor scrutiny; G: discipline-general; L: specialized field;
-P: portable methodological; X: ad hoc.
-\kappa(D)=\mathcal I\cup\mathcal Q\cup A_K(D)\cup G(D)\cup L(D)\cup P(D)\cup X(D).
-\kappa: Document \to \mathcal P(Criterion); indexed by the catalogue.
-K=\kappa(D) when routing determines the standards.
+ρ: Context × Finding → RepairClass?
+green none; yellow local; orange substantial; red fundamental.
+Specify claim-preserving/reducing repair where material.
+Severity, visibility and repair effort distinct; no fixed mapping.
 
-anchor : Claim \to \mathcal P(Anchor), open routing interface.
-formal (F): proves; empirical (E): evidences; source (S): reconstructs;
-normative (N): justifies; design (D): makes.
-Classify precedence-bearing output, not supporting apparatus.
-Select minimal sufficient scrutiny; selection changes scrutiny, not rigor.
+HANDOVER
+S:Scorecard.
+Fₛ(S)={f∈S.findings:f.disposition=sustained}
+F₊(S)={f∈S.findings:f.disposition=unresolved}
+Carry integrity, WCV, precedence, Fₛ and F₊; retain rejected findings for accountability. Recipient recovers defect, location, witness, consequence and repair obligation without review process. Unresolved ≠ failure ≠ clearance.
 
-10. CATALOGUE CONSTITUTION
+8. QA/QC
+Ψ: Document × Scorecard → Document (repair)
+Π: Document × Scorecard → EditorialDisposition (selection)
+QA: Dₙ₊₁=Ψ(Dₙ,Φ(Dₙ,B,K)).
+QC: disposition=Π(D,Φ(D,B,K)).
+Here Φ(D,B,K)=Φ((D,B,K)). Same mapping, distinct downstream transformations.
+QA integrates scrutiny into production; QC adjudicates a version.
+Standards and author burden invariant across human/machine authorship.
 
-U : Domain; K_U : \mathcal P(Criterion).
-\Omega : Domain \to \mathcal P(FailureMode).
-\omega : Criterion \to \mathcal P(FailureMode).
-\Omega(U): material failure modes; \omega(k): modes addressed by criterion k.
-\omega(K'):=\bigcup_{k\in K'}\omega(k), for K'\subseteq Criterion.
+9. TAXONOMY
+I,Q⊆Criterion: universal integrity and quality criteria (WCV).
+A,G,L,P,X: Document → ℘(Criterion), indexed by catalogue.
+κ(D)=I∪Q∪A(D)∪G(D)∪L(D)∪P(D)∪X(D).
+K=κ(D) when routing determines standards.
+A anchor; G discipline-general; L specialized field; P portable; X ad hoc.
+anchor: Claim → ℘(Anchor) (open).
+F proves; E evidences; S reconstructs; N justifies; D makes.
+Assign by precedence-bearing contribution, not apparatus. Select minimal sufficient scrutiny; selection changes scrutiny, not rigor.
 
-COVERAGE OBJECTIVE
-\Omega(U)\subseteq\omega(K_U).
+10. CATALOGUE
+U:Domain; Kᵤ⊆Criterion.
+Ω: Domain → ℘(FailureMode) (material failure modes)
+ω: Criterion → ℘(FailureMode) (addressed modes)
+ω*(K′)=⋃{ω(k):k∈K′}, K′⊆Criterion.
 
-RESIDUALITY
-\Omega_r(U)=\Omega(U)\setminus\omega(K_{shared}),
-where K_{shared} is applicable shared scrutiny.
-Disciplines/fields require substantial shared residual scrutiny, not just
-a subject label; portables encode cross-disciplinary methodological scrutiny.
+Coverage objective: Ω(U)⊆ω*(Kᵤ).
+Residuality: Ωᵣ(U)=Ω(U)∖ω*(K_shared), K_shared applicable shared scrutiny.
+Disciplines/fields require substantial shared residual scrutiny; portables cross-disciplinary methodological scrutiny.
+Irreducibility objective: ∀k∈Kᵤ: ω(k)∖ω*(Kᵤ∖{k})≠∅.
+Admission: recurrent ∧ material ∧ inspectable test. Highest valid abstraction; minimal expression without semantic loss. Recurring ad hoc scrutiny may warrant admission.
+Neutrality: rigorous adjudication of every mature tradition within U without prior acceptance of rival substantive conclusions; aggregate, not elemental.
+Minimize complexity(Kᵤ) subject to coverage, rigor, residuality, neutrality, inspectability. Open comparisons; no universal scalar, complete enumeration or solved optimization. No size quota.
 
-IRREDUCIBILITY OBJECTIVE
-\forall k\in K_U:\omega(k)\setminus\omega(K_U\setminus\{k\})\ne\varnothing.
-Each criterion contributes independently identifiable scrutiny.
-
-ADMISSION
-Recurrent, material, inspectable epistemic test; highest valid abstraction
-level; minimal expression without semantic loss.
-Recurring ad hoc scrutiny may warrant standing admission.
-NEUTRALITY
-\forall mature traditions \tau within U: rigorous adjudication without prior
-acceptance of rival substantive conclusions. Aggregate, not elemental.
-
-OBJECTIVE
-\min_{K_U} Complexity(K_U) subject to coverage, rigor, residuality,
-neutrality and inspectability. Complexity and these assessments are open
-comparisons; no universal scalar, complete failure-mode enumeration or
-solved optimization assumed. No independent size target or quota.
-
-11. BOOKSHELF CONSTITUTION
-
-B_U\subseteq Work; role : Work \times Domain \to \mathcal P(ShelfRole).
-Antecedent: constitutive genealogy.
-Classic: enduring operational relevance to adjudication.
-Contemporary: current technical synthesis.
-Classify by function, not chronology.
-
-Horizontal anchoring: intellectual/methodological span.
-Vertical anchoring: scholarly/technical rigor.
-Admission: domain fit, rigor, synthetic scope, scrutiny relevance,
-comparative merit, marginal coverage. Prefer integrated synthesis where
-comparably adequate. Place at level of epistemic function; avoid redundancy.
-
-\min_{B_U} Complexity(B_U) subject to horizontal span, vertical rigor and
-aggregate neutrality. Open comparisons as in section 10; no size quota.
-Traditions sample perspectives from B_U and relevant scholarship.
-Diversity serves discovery, not relativization of standards.
+11. BOOKSHELF
+Bᵤ⊆Work; role: Work × Domain → ℘(ShelfRole).
+Antecedent: constitutive genealogy. Classic: enduring operational relevance. Contemporary: current technical synthesis. Function, not chronology.
+Horizontal: intellectual/methodological span. Vertical: scholarly/technical rigor.
+Admission: domain fit ∧ rigor ∧ synthetic scope ∧ scrutiny relevance ∧ comparative merit ∧ marginal coverage.
+Prefer integrated synthesis where comparably adequate. Place by epistemic function; avoid redundant placements.
+Minimize complexity(Bᵤ) subject to horizontal span, vertical rigor and aggregate neutrality; open comparisons, no size quota.
+Traditions sample from bookshelf and relevant scholarship; diversity serves discovery, not relativization.
 
 12. REPRESENTATIONAL ECONOMY
-
-For representations r_1,r_2 of the same content:
-prefer r_2 if it reduces material ambiguity without semantic loss;
-minimize representational volume subject to semantic fidelity and
-interpretation invariance. Open comparison, not a scalar metric.
-Applies to criteria, repair classes, definitions, scorecards and topology.
+Minimize representational volume subject to semantic fidelity and interpretation invariance. Admit elaboration only if it reduces material ambiguity without semantic loss. Open comparison, not scalar metric; applies to criteria, repair classes, definitions, scorecards and topology.
 
 DERIVED
-
-D1 [definition, USES 2]: \equiv_x is an equivalence relation for any fixed
-    total \nu_x. Proof: reflexivity, symmetry, transitivity of equality.
-    Existence of an adequate semantic normalization is not thereby proved.
-D2 [definition, USES 4–5]: survival does not imply precedence or novelty/
-    significance; these are separately assessed, not entailed by survival.
-D3 [dependency, USES 4]: a change in W_s can change C_s and hence V_s;
-    no strict decrease or quantitative monotonicity follows.
-D4 [definition, USES 5,7]: claim restriction/substitution can resolve a
-    defect without restoring the original claim; T^+ is the preserving subset.
-D5 [conditional result, USES 10]: under coverage and irreducibility,
-    removal of any k leaves at least one independently covered mode absent
-    from the remaining criteria's coverage. Coverage of U fails if that
-    mode belongs to \Omega(U).
-D6 [definition, USES 8]: QA and QC share \Phi; editorial selection is downstream.
-D7 [conditional, USES A3,6–7]: a substantiated relevant alternative not
-    addressed by the author establishes deficient alternative coverage;
-    discriminatory failure need not follow. Adversarially defeated flags
-    must not be sustained, just as defeated manuscript claims must not survive.
+D1 (proof, USES 2): ≡ₓ equivalence for any total νₓ, by equality. Adequacy/existence of ν not thereby proved.
+D2 (non-entailment, USES 4–6): claim survival alone establishes neither precedence nor novelty/significance.
+D3 (dependency, USES 4): Wₛ changes may propagate to Cₛ,Vₛ; no strict or quantitative monotonicity follows.
+D4 (conditional, USES 5,7): a resolving revision outside T⁺ need not restore the original claim.
+D5 (proof, USES 10): removing k loses a mode in ω(k)∖ω*(Kᵤ∖{k}); if that mode ∈Ω(U), coverage fails.
+D6 (definition, USES 8): same Φ for QA/QC; selection downstream.
+D7 (conditional, USES A3,6–7): substantiated unaddressed relevant alternative ⇒ deficient author coverage, not necessarily deficient discrimination. Defeated flags cannot be sustained.
 
 EXT
-
-PURPOSE-BUILT CATALOGUES: construct minimal sufficient K_U for restricted U.
-Narrower scope permits greater specificity, not lower rigor.
-
-EDITORIAL MAPPING (USES 4,7)
-J\subseteq Journal.
-H : Journal \times Claim \times Value \times Scorecard \to Verdict (open).
-J_s(c,v,S)=\{j\in J:H(j,c,v,S)=established\}.
-Evaluate scope, house style and contribution requirements conditional on
-outstanding repair obligations. Distinguish current fit from attainable fit
-after feasible repair. House style affects emphasis, interpretation and
-editorial selection; substantive findings remain invariant (A2).
+Purpose-built catalogue: minimal sufficient Kᵤ for restricted U; specificity, not reduced rigor.
+Editorial mapping (USES 4,7):
+J⊆Journal; H: Journal × Claim × Value × Scorecard → Verdict (open).
+Jₛ(c,v,S)={j∈J:H(j,c,v,S)=established}.
+Scope, house style, contribution requirements and outstanding repairs determine fit. Distinguish current and attainable fit after feasible repair. House style affects emphasis, interpretation and selection, not substantive findings (A2).
 
 TEST
+Unproved empirical hypotheses: intra-/inter-model convergence, marginal benefit of diverse traditions and review depth, recipient reproducibility.
 
-EMPIRICAL HYPOTHESES (unproved)
-H1. Independent runs of one frontier model converge in material findings.
-H2. Different frontier models converge in material findings.
-H3. Diverse traditions and added review depth improve verified discovery
-    and convergence at a measurable marginal cost.
-H4. Handover semantics are reproducible by independent recipients.
+T1 INTRA-MODEL: fix x, model, traditions, plan/access; vary independent sessions. Compare Φ̂(x,rᵢ)≡ₓΦ̂(x,rⱼ).
+T2 INTER-MODEL: fix x, traditions, plan/access; vary frontier models, replicate sessions. Compare within/between.
+T1/T2 matching: deduplicate semantic equivalents; retain unmatched. Compare integrity, defect identity/location, surviving warrant/claim (reduction dimensions)/novelty/significance, precedence, repair obligation/class and unresolved findings. Adjudicate equivalence; ν not solved.
+T3 CORRECTNESS: independently verify sustained/rejected/unresolved/missed findings. Agreement ⇏ correctness. Record reference judgments, uncertainty and unavailable ground truth.
+T4 CONVERGENCE/EFFORT: vary single review, prescan, PBPR(X), tradition diversity. Measure agreement, verified discovery, false positives, missed defects, effort and marginal discovery of sustained defects/viable alternatives.
+T5 HANDOVER: fix scorecard; vary independent recipients. Compare recovered defects, consequences and repair obligations without review process.
+T6 CATALOGUE: central, boundary, hybrid, strong and defective work across traditions; test blind spots, redundancy, routing ambiguity, bias, additions/deletions and repairs against independent failure modes.
 
-T1 — INTRA-MODEL INVARIANCE (H1)
-Fix x, model, traditions and review plan/access conditions; vary independent
-sessions. Test \widehat\Phi(x,r_i)\equiv_x\widehat\Phi(x,r_j).
-
-T2 — INTER-MODEL INVARIANCE (H2)
-Fix x, traditions, review plan and access; vary frontier models, replicate
-independent sessions per model. Compare within and between models.
-
-T1/T2 COMPARISON
-Normalize/deduplicate substantively equivalent findings; retain unmatched
-findings. Compare integrity disposition, defect identity/location, surviving
-warrant/claim (including reduction dimensions)/novelty/significance,
-precedence, repair obligation/class and unresolved findings.
-Use adjudicated semantic matching; do not assume \nu operationally solved.
-
-T3 — CORRECTNESS
-Independently verify sustained, rejected, unresolved and missed findings.
-Agreement \not\Rightarrow correctness. Establish reference judgments where
-possible; record uncertainty and inability to establish ground truth.
-
-T4 — CONVERGENCE / EFFORT (H3)
-Vary single review, prescan, PBPR(X) and tradition diversity.
-Measure agreement, verified discovery, false positives, missed defects and
-effort; marginal discovery of sustained defects and viable alternatives.
-
-T5 — HANDOVER INVARIANCE (H4)
-Fix scorecard; vary independent recipients. Compare recovered defects,
-claim consequences and repair obligations without access to review process.
-
-T6 — CATALOGUE ADEQUACY
-Central, boundary, hybrid, strong and defective publications across
-competing traditions. Detect blind spots, redundancy, routing ambiguity,
-bias by construction. Test candidate additions/deletions and repairs against
-independent failure modes.
-
-VERIFICATION STATUS
-TYPE: Lean ontology and typed interface signatures specified; compiler check
-outstanding.
-LOG: D1/D5 are elementary conditional results; no proof of completeness,
-existence of ideal adjudication, viability exhaustiveness or realizability.
-OPS: actual semantic matching, warrant/claim ordering, precedence, viability,
-repair-class assignment and coverage comparisons remain open implementations.
-EMP: T1–T6 outstanding; no empirical validation claimed by this kernel.
+VERIFICATION
+TYPE: abstract typed ontology/interfaces; manual review, no machine-check claim.
+LOG: D1/D5 conditional deductions; no proof of ideal mapping, completeness, uniqueness or realizability.
+OPS: semantic matching, warrant dependencies, claim ordering, viability, precedence, repairs and coverage comparisons open.
+EMP: T1–T6 outstanding.
