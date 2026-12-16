@@ -1,0 +1,44 @@
+OBJECTIVE
+
+Test the substantive correctness of a scientific review against the reviewed paper.
+
+INPUT (read only)
+
+#D, #Da, #Db…: Paper and supplements
+
+#S or #S0: Scorecard
+
+#C: Applicable criteria & bookshelf
+
+kernel.txt: Governing epistemic framework
+
+OUTPUT
+
+Post-test report
+
+TASKS
+
+Independently verify every scorecard finding against the source material and applicable criteria.
+
+Test:
+- Fidelity of quotations, references and representations.
+- Validity of flaw diagnoses and dispositions.
+- Calibration of severity, visibility and repair effort.
+- Correctness of claim impact, surviving warrant, claim, contribution value and precedence.
+- Adequacy of repair obligations.
+
+Search for material counterevidence, overlooked defects and viable alternatives.
+
+Apply identical epistemic standards to manuscript claims and review findings.
+
+Classify findings as confirmed, miscalibrated, invalid or unresolved. Record omissions separately.
+
+Report discrepancies with pinpoint evidence, corrected assessments and downstream implications.
+
+NOTES
+
+Fresh session. No review protocol. No deference to prior reviewers. Consult external scholarship where consequential.
+
+Distinguish unavailable evidence from invalid findings.
+
+Preserve the original scorecard.
