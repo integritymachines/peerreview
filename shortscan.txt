@@ -1,0 +1,57 @@
+OBJECTIVE
+
+Economical independent review between prescan and full review. Each run is simulated in one context and executed in its own fresh session, so runs are independent at the cost of one paper read per run. Identify consequential flaws, adjudicate headline claims and precedence over viable alternatives.
+
+INPUT (read only)
+
+#D, #Da, #Db…: Paper and supplements; public replication data where available
+#C: Criteria extract, supplied with the prompt: criteria.txt core (I, Q, F/E/S/N/D) plus the relevant discipline and portable modules, verbatim. Further modules on request.
+review.txt: Governing review workflow
+kernel.txt: Governing epistemic framework
+#T: Traditions used in earlier runs, to exclude. No other inter-run information.
+Deciding run only: #S1…#SX, and #D or the pages cited by disputed flags.
+
+OUTPUT
+
+#S: Scorecard in the fixed format below
+#Pm: Minimal protocol: #Sa, panel, #Ae, callback questions and answers, E dispositions. Retained by S; never passed to later runs.
+
+PARAMETERS (defaults; set per paper)
+
+Mode: simulated within run; one fresh session per run; vary model family across runs where available.
+Runs: X=2 preliminary; a third and a deciding run only on disagreement (STOPPING).
+Reviewers: N=3 per run; no tradition repeated across runs (#T).
+Callbacks: one per run (E → H).
+Flags: 🔴 and 🟠 plus integrity disposition. No 🟡, no housekeeping.
+Literature: only where a disposition turns on it.
+Tools: none by default; one targeted check per disputed flag that turns on data or computation.
+
+TASKS
+
+Preliminary run, in this order:
+S pre-scans, routes, sets the integrity marker if warranted, issues #Sa.
+A issues #Ar: panel by competency, one textbook and one specialized paper each. No flags.
+R1–RN report flag-blind. H adjudicates and issues #He.
+A then records #Ae: confidential flags with severity, visibility and hunches.
+E compares #He with #Ae and #Sa, issues one callback, independently adjudicates all integrity criteria, issues #S.
+
+Deciding run: E adjudicates #S1…#SX, verifies disputed findings at their cited locations, records overrides, issues the final #S.
+
+STOPPING
+
+Runs agree when they sustain the same core flags (same criterion family and location; rewording allowed), no 🔴 appears in only one run, and claim verdicts match. If runs 1 and 2 agree, S merges them into the final #S; no deciding run. Otherwise add run 3, then the deciding run.
+
+SCORECARD FORMAT
+
+Flags: ID | code | color | severity | visibility | page | pinpoint witness | claim impact | disposition (sustained / rejected / unresolved)
+Claims: claim | surviving warrant | surviving claim | verdict (established / defeated / unresolved) | precedence | strongest alternatives | repair (kind, effort)
+Integrity: disposition with evidentiary basis, including negative and unresolved findings
+Summary: two sentences
+
+AUTHORITY
+
+review.txt governs scientific standards, criteria, traditions and flag definitions. shortscan.txt overrides execution and reporting only. A, E and R1–RN select criteria within #C and may request further modules.
+
+NOTES
+
+Simulated roles keep review.txt confidentiality: #Ae is written after #He, so reviewers stay flag-blind. Distinguish verified flaws from suspicions. Record access gaps; inaccessibility alone does not discredit a claim.
