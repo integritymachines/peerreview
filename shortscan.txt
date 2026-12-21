@@ -1,11 +1,12 @@
 OBJECTIVE
 
-Economical independent review between prescan and full review. Each run is simulated in one context and executed in its own fresh session, so runs are independent at the cost of one paper read per run. Identify consequential flaws, adjudicate headline claims and precedence over viable alternatives.
+Economical independent review between prescan and full review. Each run is simulated in one context and executed in a fresh context of its own, so runs are independent at the cost of one paper read per run. One session orchestrates all runs. Identify consequential flaws, adjudicate headline claims and precedence over viable alternatives.
 
 INPUT (read only)
 
+Brief: names #D, #Da…, the location of #C, completed runs if any, and where outputs go. The user supplies only the brief.
 #D, #Da, #Db…: Paper and supplements; public replication data where available
-#C: Criteria extract, supplied with the prompt: criteria.txt core (I, Q, F/E/S/N/D) plus the relevant discipline and portable modules, verbatim. Further modules on request.
+#C: Criteria extract, located by the brief: criteria.txt core (I, Q, F/E/S/N/D) plus the relevant discipline and portable modules, verbatim. Further modules on request.
 review.txt: Governing review workflow
 kernel.txt: Governing epistemic framework
 #T: Traditions used in earlier runs, to exclude. No other inter-run information.
@@ -15,10 +16,20 @@ OUTPUT
 
 #S: Scorecard in the fixed format below
 #Pm: Minimal protocol: #Sa, panel, #Ae, callback questions and answers, E dispositions. Retained by S; never passed to later runs.
+Agreement record: which runs agree or disagree under STOPPING, and why.
+
+EXECUTION (one session)
+
+The session acts as S and orchestrates every step; the user moves no files.
+1. S reads the brief and only what it names, fetches #D, #Da…, #C, review.txt and kernel.txt, and records access gaps.
+2. Each run executes in a fresh context: a subagent where the platform provides one, varying the model across runs where possible. S gives it only this file, review.txt, kernel.txt, #C, #D… and #T. Without subagents, S executes runs in sequence and closes each run's #S before the next starts; later runs receive only #T.
+3. S applies STOPPING to the runs' #S. Run 3 and the deciding run are added only on disagreement, also in fresh contexts. The deciding run receives #S1…#SX and #D, never #Pm.
+4. S writes each run's #S and #Pm, the agreement record and the final #S to the output location named in the brief; without write access, it returns them in one message.
+S adds no commentary, prior findings or reception to any run's input.
 
 PARAMETERS (defaults; set per paper)
 
-Mode: simulated within run; one fresh session per run; vary model family across runs where available.
+Mode: simulated within run; one fresh context per run (EXECUTION); vary the model across runs where available.
 Runs: X=2 preliminary; a third and a deciding run only on disagreement (STOPPING).
 Reviewers: N=3 per run; no tradition repeated across runs (#T).
 Callbacks: one per run (E → H).
