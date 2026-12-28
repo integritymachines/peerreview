@@ -1,5 +1,22 @@
 # MDCI framework-fit pilot (lightweight)
 
+**Ambition** Measure how often a paper’s choice of causal framework fits the available evidence.
+
+**State · 2026-12-28** The pilot includes two blinded assessment paths and a local test suite. An empirical run requires authorized full texts and an operator-supplied key. Evidence scores remain uncalibrated.
+
+## Steps
+
+| Owner | Step | State |
+|---|---|---|
+| Study operator | Prepare the private manifest and dossiers without revealing the chosen methods. | Required per sample |
+| Reviewer | Evaluate framework fit using the paper. | Blind to the signature call |
+| Signature assessor | Predict candidate frameworks using prior knowledge alone. | Blind to the paper’s method and review |
+| Study operator | Report agreement and indeterminate cases. | After both assessments |
+
+[Reviewer instructions](review-lite.txt) · [Signature instructions](signature-lite.txt) · [Comparative atlas](atlas/README.md)
+
+---
+
 This module is separate from the full PBPR workflow in ../review.txt. It leaves that workflow intact. A **single reviewer call per paper**, blinded to MDCI, extracts the framework used and judges whether it fits the available evidence; a **separate signature call**, blinded to the published method and review, predicts candidate frameworks from ex-ante system knowledge. Both can agree that the original method was suitable: published mismatch is a hypothesis to measure, not a premise.
 
 ## Inputs

@@ -1,5 +1,23 @@
 # peerreview
 
+**Ambition** Test which academic claims survive scrutiny and whether the evidence favors them over credible alternatives.
+
+**State · 2026-12-28** The repository contains prescan, short scan and full review procedures. The [short scan](shortscan.txt) uses simulated preliminary reviews and a deciding panel. [MDCI](mdci/README.md) and its [comparative atlas](mdci/atlas/README.md) examine causal frameworks separately.
+
+## Steps
+
+These are recurring responsibilities. Actual editorial decisions remain with the responsible editor.
+
+| Owner | Step | State |
+|---|---|---|
+| Assigning editor | Define the claims, scope and criteria. | At intake |
+| Reviewers | Search for counterexamples and compare rival explanations. | Per submission |
+| Deciding editor | Resolve flags, retain disagreements and state the strongest supported claim. | After review |
+
+[Strategy](strategy.txt) · [Criteria](criteria.txt) · [Full review](review.txt) · [Daily Journal of Economics](dje/README.md)
+
+---
+
 **PBPR: LLM-assisted adversarial academic peer review**
 
 This repository contains a modular architecture for rigorous, repeatable, multi-role academic peer review with large language models.
